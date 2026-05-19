@@ -1,16 +1,29 @@
-import { Text, View, StyleSheet, Image } from "react-native";
-
-const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
+import { useEffect } from "react";
+import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
+import { useRouter } from "expo-router";
+import { useAuth } from "@/src/context/AuthContext";
+import { COLORS } from "@/src/theme/colors";
 
 export default function Index() {
-  console.log(EXPO_PUBLIC_BACKEND_URL, "EXPO_PUBLIC_BACKEND_URL");
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (loading) return;
+    if (!user) {
+      router.replace("/login");
+    } else if (!user.onboarded) {
+      router.replace("/onboarding/enlistment");
+    } else {
+      router.replace("/(tabs)/command");
+    }
+  }, [user, loading, router]);
 
   return (
-    <View style={styles.container}>
-      <Image
-        source={require("../assets/images/app-image.png")}
-        style={styles.image}
-      />
+    <View style={styles.container} testID="splash-screen">
+      <Text style={styles.brand}>IRON CORPS</Text>
+      <Text style={styles.tag}>DISCIPLINE BEFORE MOTIVATION</Text>
+      <ActivityIndicator color={COLORS.neonGreen} style={{ marginTop: 32 }} />
     </View>
   );
 }
@@ -18,13 +31,20 @@ export default function Index() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
+    backgroundColor: COLORS.bg,
     alignItems: "center",
     justifyContent: "center",
   },
-  image: {
-    width: "100%",
-    height: "100%",
-    resizeMode: "contain",
+  brand: {
+    color: COLORS.white,
+    fontSize: 44,
+    fontWeight: "900",
+    letterSpacing: 6,
+  },
+  tag: {
+    color: COLORS.neonGreen,
+    fontSize: 12,
+    letterSpacing: 4,
+    marginTop: 8,
   },
 });
