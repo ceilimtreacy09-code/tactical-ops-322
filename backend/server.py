@@ -445,16 +445,22 @@ async def discipline_check(payload: HabitCheckCreate, authorization: Optional[st
 @api.get("/discipline/week")
 async def discipline_week(authorization: Optional[str] = Header(None)):
     user = await get_current_user(authorization)
+    week_ago_date = (date.today() - timedelta(days=6)).isoformat()
+    all_checks = await db.habit_checks.find(
+        {"user_id": user.user_id, "date": {"$gte": week_ago_date}, "completed": True},
+        {"_id": 0, "date": 1},
+    ).to_list(1000)
+    counts: Dict[str, int] = {}
+    for c in all_checks:
+        counts[c["date"]] = counts.get(c["date"], 0) + 1
     days = []
     for i in range(6, -1, -1):
-        d = (date.today() - timedelta(days=i)).isoformat()
-        checks = await db.habit_checks.find(
-            {"user_id": user.user_id, "date": d, "completed": True}
-        ).to_list(100)
+        d_obj = date.today() - timedelta(days=i)
+        d = d_obj.isoformat()
         days.append({
             "date": d,
-            "label": (date.today() - timedelta(days=i)).strftime("%a").upper(),
-            "compliance": int((len(checks) / len(NON_NEGOTIABLES)) * 100),
+            "label": d_obj.strftime("%a").upper(),
+            "compliance": int((counts.get(d, 0) / len(NON_NEGOTIABLES)) * 100),
         })
     return {"days": days}
 
@@ -635,12 +641,19 @@ async def analytics_summary(authorization: Optional[str] = Header(None)):
     workouts = await db.workout_logs.count_documents(
         {"user_id": user.user_id, "completed_at": {"$gte": week_ago}}
     )
-    # Past 7 days habit compliance avg
+    # Past 7 days habit compliance — single bulk query
+    week_ago_date = (date.today() - timedelta(days=6)).isoformat()
+    all_checks = await db.habit_checks.find(
+        {"user_id": user.user_id, "date": {"$gte": week_ago_date}, "completed": True},
+        {"_id": 0, "date": 1},
+    ).to_list(1000)
+    counts: Dict[str, int] = {}
+    for c in all_checks:
+        counts[c["date"]] = counts.get(c["date"], 0) + 1
     days_data = []
     for i in range(6, -1, -1):
         d = (date.today() - timedelta(days=i)).isoformat()
-        c = await db.habit_checks.count_documents({"user_id": user.user_id, "date": d, "completed": True})
-        days_data.append(int((c / len(NON_NEGOTIABLES)) * 100))
+        days_data.append(int((counts.get(d, 0) / len(NON_NEGOTIABLES)) * 100))
     avg_compliance = int(sum(days_data) / 7) if days_data else 0
 
     # XP to next rank
