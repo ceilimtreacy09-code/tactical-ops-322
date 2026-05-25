@@ -200,6 +200,27 @@ async def me(authorization: Optional[str] = Header(None)):
     return user.model_dump()
 
 
+@api.get("/auth/session-info")
+async def session_info(authorization: Optional[str] = Header(None)):
+    if not authorization or not authorization.startswith("Bearer "):
+        raise HTTPException(status_code=401, detail="Missing bearer token")
+    token = authorization.replace("Bearer ", "").strip()
+    session = await db.user_sessions.find_one({"session_token": token}, {"_id": 0})
+    if not session:
+        raise HTTPException(status_code=401, detail="Invalid session")
+    expires_at = session["expires_at"]
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    seconds_remaining = max(0, int((expires_at - datetime.now(timezone.utc)).total_seconds()))
+    days_remaining = seconds_remaining // 86400
+    return {
+        "expires_at": expires_at.isoformat(),
+        "seconds_remaining": seconds_remaining,
+        "days_remaining": days_remaining,
+        "expiring_soon": days_remaining <= 1,
+    }
+
+
 @api.post("/auth/logout")
 async def logout(authorization: Optional[str] = Header(None)):
     if authorization and authorization.startswith("Bearer "):

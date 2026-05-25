@@ -14,10 +14,28 @@ A discipline operating system for high-performance individuals, themed as a mili
 
 ## Implemented Features (MVP)
 
-### Onboarding (3 steps)
+### Onboarding (4 steps)
 1. **Enlistment** — codename, age, height, weight, fitness baseline (RECRUIT/SOLDIER/ELITE), operational focus (7 goals)
 2. **Training Doctrine** — choose RECON / TITAN / GHOST / WARLORD (each colors UI accents)
 3. **AI Commander** — choose IRON GENERAL / STRATEGIST / VETERAN / TITAN / SHADOW personality
+4. **Security Protocol** — set 6-digit Operator PIN + optional biometric (Face ID / fingerprint)
+
+### Security Stack
+- **6-digit PIN** (SHA-256 hashed, stored in `expo-secure-store`/keychain)
+- **Biometric unlock** (`expo-local-authentication`) — auto-prompts on lock screen
+- **Auto-lock after 5 min idle** (foreground timer + AppState background→foreground check)
+- **Manual "LOCK NOW"** action in Settings
+- **5-strike lockout** on PIN entry → forced extraction (logout)
+- **Forgot PIN → Force Extraction** flow on lock screen
+- **Session expiry warning** — `/api/auth/session-info` exposes `days_remaining` and `expiring_soon`; Settings shows red alert card when < 1 day
+
+### Settings (`/settings`)
+- Operator file display (codename, rank, doctrine, email)
+- Change PIN flow (verify current → new → confirm)
+- Toggle biometric (re-prompts authentication before enabling)
+- Lock Now
+- Session info with expiry warning
+- Logout with `"CONFIRM EXTRACTION?"` confirmation dialog (clears server session + local security state)
 
 ### COMMAND Dashboard (`/tabs/command`)
 - Operator codename + rank + doctrine

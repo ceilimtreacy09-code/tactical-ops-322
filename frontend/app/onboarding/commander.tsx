@@ -51,29 +51,7 @@ export default function Commander() {
   const finish = async () => {
     if (!selected) return;
     onboardingStore.set({ commander: selected });
-    const draft = onboardingStore.get();
-    if (
-      !draft.codename || !draft.age || !draft.height_cm || !draft.weight_kg ||
-      !draft.fitness_level || !draft.goal || !draft.doctrine || !draft.commander
-    ) {
-      Alert.alert("INCOMPLETE", "Restart enlistment.");
-      router.replace("/onboarding/enlistment");
-      return;
-    }
-    setLoading(true);
-    try {
-      await apiFetch("/operator/onboard", {
-        method: "POST",
-        body: JSON.stringify(draft),
-      });
-      await refreshUser();
-      onboardingStore.reset();
-      router.replace("/(tabs)/command");
-    } catch (e: any) {
-      Alert.alert("ENLISTMENT FAILED", e?.message || "Unknown error.");
-    } finally {
-      setLoading(false);
-    }
+    router.push("/onboarding/security");
   };
 
   return (

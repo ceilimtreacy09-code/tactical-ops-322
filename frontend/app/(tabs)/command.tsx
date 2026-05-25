@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { View, Text, StyleSheet, ScrollView, RefreshControl, TouchableOpacity, Alert } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useRouter } from "expo-router";
 import { COLORS, DOCTRINE_COLORS } from "@/src/theme/colors";
 import TacticalCard from "@/src/components/TacticalCard";
 import RadarSweep from "@/src/components/RadarSweep";
@@ -20,7 +21,8 @@ interface Analytics {
 }
 
 export default function Command() {
-  const { user, refreshUser, logout } = useAuth();
+  const { user, refreshUser } = useAuth();
+  const router = useRouter();
   const [analytics, setAnalytics] = useState<Analytics | null>(null);
   const [mission, setMission] = useState<Mission | null>(null);
   const [quote, setQuote] = useState<string>("");
@@ -81,8 +83,8 @@ export default function Command() {
                 DOCTRINE: {user?.doctrine || "—"}
               </Text>
             </View>
-            <TouchableOpacity onPress={logout} testID="logout-btn" style={styles.logoutBtn}>
-              <Ionicons name="log-out-outline" size={20} color={COLORS.textSecondary} />
+            <TouchableOpacity onPress={() => router.push("/settings")} testID="open-settings-btn" style={styles.logoutBtn}>
+              <Ionicons name="settings-outline" size={20} color={COLORS.textSecondary} />
             </TouchableOpacity>
           </View>
 

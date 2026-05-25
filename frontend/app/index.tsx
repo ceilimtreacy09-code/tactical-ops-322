@@ -2,22 +2,26 @@ import { useEffect } from "react";
 import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
 import { useRouter } from "expo-router";
 import { useAuth } from "@/src/context/AuthContext";
+import { useSecurity } from "@/src/context/SecurityContext";
 import { COLORS } from "@/src/theme/colors";
 
 export default function Index() {
   const { user, loading } = useAuth();
+  const { locked, pinEnabled, initializing } = useSecurity();
   const router = useRouter();
 
   useEffect(() => {
-    if (loading) return;
+    if (loading || initializing) return;
     if (!user) {
       router.replace("/login");
+    } else if (pinEnabled && locked) {
+      router.replace("/lock");
     } else if (!user.onboarded) {
       router.replace("/onboarding/enlistment");
     } else {
       router.replace("/(tabs)/command");
     }
-  }, [user, loading, router]);
+  }, [user, loading, locked, pinEnabled, initializing, router]);
 
   return (
     <View style={styles.container} testID="splash-screen">
