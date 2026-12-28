@@ -1,0 +1,145 @@
+{
+  "project_name": "IRON CORPS",
+  "theme": "Dark",
+  "archetype": "2 (Performance Pro) - Tactical Military Variant",
+  "design_philosophy": "Discipline Before Motivation. A dark tactical command-center aesthetic inspired by military HUD systems, elite special forces dashboards (Call of Duty, Splinter Cell, Garmin Tactical, WHOOP). Immersive, intense, and psychologically motivating.",
+  "color_palette": {
+    "background": {
+      "main": "#0A0A0A",
+      "card": "#151714",
+      "overlay": "rgba(10, 10, 10, 0.85)"
+    },
+    "primary": {
+      "matte_black": "#0A0A0A",
+      "military_green": "#4B5320",
+      "tactical_olive": "#3B422B"
+    },
+    "accent": {
+      "neon_green": "#849C5E",
+      "red_alert": "#FF3B30",
+      "amber_warning": "#FF9F0A",
+      "white_tactical": "#FFFFFF",
+      "muted_gray": "#8E8E93"
+    },
+    "doctrine_themes": {
+      "RECON": "#00C7BE",
+      "TITAN": "#FF9F0A",
+      "GHOST": "#FFFFFF",
+      "WARLORD": "#FF3B30"
+    }
+  },
+  "typography": {
+    "h1": {
+      "fontFamily": "Bebas Neue, sans-serif",
+      "fontSize": "clamp(2.5rem, 5vw, 4rem)",
+      "textTransform": "uppercase",
+      "letterSpacing": "0.05em",
+      "lineHeight": "1",
+      "color": "#FFFFFF"
+    },
+    "h2": {
+      "fontFamily": "Oswald, sans-serif",
+      "fontSize": "clamp(1.5rem, 3vw, 2.5rem)",
+      "textTransform": "uppercase",
+      "letterSpacing": "0.02em",
+      "color": "#FFFFFF"
+    },
+    "hud_stats": {
+      "fontFamily": "Orbitron, monospace",
+      "fontSize": "1.25rem",
+      "textTransform": "uppercase",
+      "letterSpacing": "0.1em",
+      "color": "#849C5E"
+    },
+    "body": {
+      "fontFamily": "Rajdhani, sans-serif",
+      "fontSize": "1rem",
+      "fontWeight": "500",
+      "lineHeight": "1.5",
+      "color": "#A0A59E"
+    },
+    "labels": {
+      "fontFamily": "Orbitron, monospace",
+      "fontSize": "0.75rem",
+      "textTransform": "uppercase",
+      "letterSpacing": "0.15em",
+      "color": "#8E8E93"
+    }
+  },
+  "layout_spacing": {
+    "grid_system": "Control Room Grid (Dense, Widget-based, Data Correlation)",
+    "container_padding": "16px",
+    "card_gap": "12px",
+    "corner_radius": {
+      "default": "0px",
+      "subtle": "2px"
+    },
+    "borders": {
+      "width": "1px",
+      "color": "#3B422B",
+      "style": "solid"
+    }
+  },
+  "components_strategy": {
+    "cards": {
+      "style": "Sharp angular cards with clip-path-style notched corners (military stencil aesthetic). No soft shadows, rely on 1px solid strokes or inner glow.",
+      "background": "#151714",
+      "border": "1px solid #3B422B"
+    },
+    "buttons": {
+      "primary": "Solid Matte Black background with 1px Neon Green or Military Green border. Uppercase bold text. Haptic feedback on press.",
+      "alert": "Solid Red (#FF3B30) background, white text. Flashing pulse animation."
+    },
+    "indicators": {
+      "status": "Small LED-style dots (Blinking/Glowing). Neon green for optimal, Amber for warning, Red for failure."
+    },
+    "progress_rings": {
+      "style": "Neon military green glow, sharp metric cutoffs, mono-spaced data displays inside the ring."
+    },
+    "navigation": {
+      "bottom_tabs": "Dark bar with 1px top border. Tactical icons with uppercase minimalist labels (COMMAND, TRAINING, FUEL, DISCIPLINE, COMMS)."
+    }
+  },
+  "motion_interactions": {
+    "radar_sweep": "Use react-native-reanimated for a rotating conic gradient sweep across the dashboard background or readiness ring.",
+    "glitch_effect": "Subtle UI glitch transitions when switching doctrines or encountering 'Missed Habits' warnings.",
+    "rank_cinematics": "Scale and pulse animations for rank badges upon XP promotion.",
+    "haptics": "Tactical button haptics (impact feedback) on every checklist completion or objective tick."
+  },
+  "assets_media": {
+    "iconography": "Use React Native SVG for custom notched cards and Rank Insignia (chevrons, stars, eagles). Phosphor Icons (Bold/Fill) or Heroicons for standard tactical UI.",
+    "textures": "Hex/grid background textures with very low opacity (5%) over #0A0A0A.",
+    "image_urls": {
+      "hero_dashboard_bg": {
+        "url": "https://images.unsplash.com/photo-1642944267662-dacacac1132c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHx0YWN0aWNhbCUyMGRhcmslMjB0ZXh0dXJlfGVufDB8fHx8MTc3OTIxOTYwOHww&ixlib=rb-4.1.0&q=85",
+        "description": "Dark tactical grid/texture for command center background overlay",
+        "category": "background"
+      },
+      "workout_bg": {
+        "url": "https://images.unsplash.com/photo-1766497278321-dff63e463f72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHxtaWxpdGFyeSUyMHdvcmtvdXQlMjBkYXJrfGVufDB8fHx8MTc3OTIxOTYwOHww&ixlib=rb-4.1.0&q=85",
+        "description": "Dark grit military training environment for workout cards",
+        "category": "training"
+      },
+      "nutrition_bg": {
+        "url": "https://images.pexels.com/photos/1192031/pexels-photo-1192031.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Dark raw food layout for nutrition ration cards",
+        "category": "nutrition"
+      },
+      "onboarding_bg": {
+        "url": "https://images.pexels.com/photos/7900593/pexels-photo-7900593.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Silhouetted troopers with red neon accents for enlistment and commander selection screens",
+        "category": "onboarding"
+      }
+    }
+  },
+  "accessibility_testing": {
+    "contrast": "Maintain high contrast against matte black background. Use #FFFFFF for primary text, avoid low-contrast grays on dark green.",
+    "data_testid": "All interactive elements (buttons, cards, inputs) MUST have a data-testid attribute formatted as kebab-case role-based (e.g., 'command-dashboard-tab', 'start-mission-button', 'nutrition-ration-card')."
+  },
+  "tech_stack_directives": {
+    "react_native": "Use Expo React Native.",
+    "styling": "Tailwind via NativeWind OR standard StyleSheet. Keep styles flat and sharp.",
+    "animations": "react-native-reanimated for high-performance sweeps and progress rings.",
+    "svgs": "react-native-svg for tactical notched borders, hex backgrounds, and custom insignia."
+  }
+}
